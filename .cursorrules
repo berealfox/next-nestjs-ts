@@ -1,4 +1,3 @@
-
 # main-overview
 
 ## Development Guidelines
@@ -10,45 +9,41 @@
 - Explain your OBSERVATIONS clearly, then provide REASONING to identify the exact issue. Add console logs when needed to gather more information.
 
 
-ZeroZen implements an AI agent system with integrated memory capabilities and Google service connections. The core business logic is organized around:
+ZeroZen implements an AI-driven personal assistant framework with three core business domains:
 
-1. Agent Hub System (Importance: 90)
-`src/zerozen/agenthub/main.py`
-- Manages specialized agents through a triage system
-- Coordinates handoffs between different agent types based on user requests
-- Integrates Gmail and Calendar tools into agent workflows
+## Google Service Integration (Importance: 85)
+- Located in `src/zerozen/integrations/google/`
+- Provides authenticated access to Gmail and Calendar services
+- Gmail integration enables email search, listing, and retrieval
+- Calendar integration manages event scheduling and retrieval
+- Custom OAuth credential management for secure service access
 
-2. Memory Architecture (Importance: 85)
-`src/zerozen/memory/api.py`
-- Stores and retrieves conversational context using semantic embeddings
-- Implements LanceDB-based vector storage for conversation history
-- Enables contextual responses through semantic search capabilities
+## Memory-Augmented Conversations (Importance: 90)
+- Located in `src/zerozen/memory/`
+- Implements semantic conversation storage using vector embeddings
+- Maintains contextual history across user interactions
+- Enables semantic search across past conversations
+- Integrates with LanceDB for efficient retrieval
 
-3. Google Service Integration (Importance: 80)
-`src/zerozen/integrations/google/google_agent.py`
-- Implements privacy-conscious Gmail and Calendar access
-- Manages OAuth authentication workflows
-- Provides read-only data access with explicit consent requirements
+## Agent Orchestration (Importance: 85)
+- Located in `src/zerozen/agenthub/`
+- Coordinates specialized agents for different tasks:
+  - Memory agent for context retrieval
+  - Google agent for service interactions
+  - Main agent for task delegation
+- Manages handoffs between agents based on user intent
 
-4. Memory Agent Implementation (Importance: 75)
-`src/zerozen/agenthub/memagent.py`
-- Handles conversation storage and retrieval
-- Maintains contextual awareness across interactions
-- Implements tool-based memory operations
+## Chat Interface (Importance: 75)
+- Located in `src/zerozen/chat.py`
+- Streams responses from agents
+- Maintains conversation context
+- Handles dynamic user inputs
 
-5. Google Tool Suite (Importance: 70)
-`src/zerozen/integrations/google/gmail_tool.py`
-`src/zerozen/integrations/google/calendar_tool.py`
-- Provides email search and calendar event management
-- Implements secure credential handling
-- Enables cross-service data integration
-
-The system architecture prioritizes:
-- Modular agent specialization
-- Secure third-party service integration
-- Contextual memory preservation
-- Privacy-conscious data access
-- Tool-based task execution
+Core business workflows connect these domains:
+1. User queries are processed through the chat interface
+2. Main agent determines appropriate specialized agent
+3. Specialized agents access required services (Google/Memory)
+4. Responses are formatted and streamed back to user
 
 $END$
 
