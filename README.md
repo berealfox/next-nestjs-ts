@@ -233,18 +233,10 @@ agent.serve(port=8000)
 
 Any agent served with `agent.serve()` automatically becomes A2A-compatible with standardized endpoints for message sending, streaming, and task management.
 
-📖 [Learn more](https://docs.celesto.ai/agentor/agent-to-agent)
+
 
 ## 🤝 Contributing
 
 We'd love your help making Agentor even better! Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
-## 📄 License
 
-Apache 2.0 License - see [LICENSE](LICENSE) for details.
-
-
----
-<div align="center">
-Built with 🧡 in London by <a href="https://celesto.ai">Celesto AI</a>
-</div>
